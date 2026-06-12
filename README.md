@@ -1,8 +1,6 @@
 
   # Build GPA Tracking App
 
-  This is a code bundle for Build GPA Tracking App. The original project is available at https://www.figma.com/design/4wyrOSO8WGlSfKiRT7dVF3/Build-GPA-Tracking-App.
-
   ## Running the code
 
   Run `npm i` to install the dependencies.
