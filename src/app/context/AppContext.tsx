@@ -541,7 +541,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             snapshot.forEach((doc) => {
               semestersData.push({ id: doc.id, ...doc.data() } as Semester);
             });
-            setSemesters(semestersData);
+            
+            // Sort semesters in serial order: 100 First → 100 Second → ... → 500 Second
+            const sortedSemesters = [...semestersData].sort((a, b) => {
+              // First compare by level (convert to number for comparison)
+              const levelDiff = parseInt(a.level) - parseInt(b.level);
+              if (levelDiff !== 0) {
+                return levelDiff;
+              }
+              // If same level, compare by semester type: First comes before Second
+              if (a.type === "First" && b.type === "Second") return -1;
+              if (a.type === "Second" && b.type === "First") return 1;
+              return 0;
+            });
+            
+            setSemesters(sortedSemesters);
           });
 
           // Subscribe to notifications
